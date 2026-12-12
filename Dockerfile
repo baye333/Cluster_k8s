@@ -1,4 +1,6 @@
-FROM python:3.10
-RUN pip install flask prometheus_client
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir flask prometheus_client
 COPY app.py .
+EXPOSE 5000
 CMD ["python", "app.py"]
