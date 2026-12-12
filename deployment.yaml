@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: flask-app
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: flask-app
@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: flask-app
-        image: app-flask:latest
+        image: flask-app:1.0
         imagePullPolicy: Never
         ports:
         - containerPort: 5000
